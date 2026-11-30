@@ -12,7 +12,7 @@
 </p>
 
 <p align="center"><strong>Browser automation • API contracts • BDD • Cross-browser regression • Video evidence • Animated reporting</strong></p>
-<p align="center"><a href="#-watch-the-automation">Watch automation</a> · <a href="#-visual-architecture">Architecture</a> · <a href="#-run-the-project">Quick start</a> · <a href="https://github.com/SanFlash/automationExercise/actions">Live CI runs</a></p>
+<p align="center"><a href="#-watch-the-real-browser-automation">Watch automation</a> · <a href="#-visual-architecture">Architecture</a> · <a href="#-run-the-project">Quick start</a> · <a href="https://github.com/SanFlash/automationExercise/actions">Live CI runs</a></p>
 
 ---
 
@@ -35,11 +35,15 @@ This project includes a dedicated, reproducible showcase journey. It opens the l
 
 ### ▶️ Project automation video
 
-<!-- The publish workflow creates this file from an actual Playwright browser recording. -->
-<video controls="controls" width="100%" poster="docs/media/automation-hero.svg">
-  <source src="https://raw.githubusercontent.com/SanFlash/automationExercise/main/docs/media/automation-demo.webm" type="video/webm" />
-  Your browser does not support embedded video. <a href="https://github.com/SanFlash/automationExercise/blob/main/docs/media/automation-demo.webm">Open the automation recording</a>.
-</video>
+<!-- GitHub README does not reliably render HTML video players. Use a clickable preview that opens the actual recording. -->
+[![Watch the real Playwright automation walkthrough](docs/media/automation-hero.svg)](https://github.com/SanFlash/automationExercise/actions/workflows/publish-readme-video.yml)
+
+**[▶ Generate / watch the actual browser recording](https://github.com/SanFlash/automationExercise/actions/workflows/publish-readme-video.yml)**
+
+After the workflow has completed successfully and committed `docs/media/automation-demo.webm`, use this direct video link:
+[Open automation-demo.webm](https://github.com/SanFlash/automationExercise/raw/refs/heads/main/docs/media/automation-demo.webm)
+
+> GitHub README pages do not consistently support an inline HTML `<video>` player for repository-hosted `.webm` files. The preview above therefore links to the workflow, and the direct recording link opens the real video in the browser.
 
 > **First-time setup:** the video is generated from a real browser session, not a mock animation. Run the [Publish README automation video workflow](https://github.com/SanFlash/automationExercise/actions/workflows/publish-readme-video.yml) once using **Run workflow**. It records the showcase test in Chromium and publishes the resulting `docs/media/automation-demo.webm` file to the repository. After that run succeeds, refresh this README to watch the embedded recording. Each subsequent manual run refreshes the video with a new recording.
 
@@ -60,7 +64,7 @@ This project includes a dedicated, reproducible showcase journey. It opens the l
 2. Select **Run workflow** on the `main` branch.
 3. Wait for the showcase job to finish.
 4. The workflow uploads a downloadable `README-automation-demo-video` artifact and commits the actual Playwright recording to `docs/media/automation-demo.webm`.
-5. Return to this README and refresh the page. The video player above loads the latest committed recording.
+5. Return to this README and refresh the page. Use the direct recording link above to open the latest committed video.
 
 The recording is produced by [`tests/showcase/automation-showcase.spec.js`](tests/showcase/automation-showcase.spec.js), using the same Playwright fixtures and page objects as the main test suite. Playwright's `video: 'on'` setting records the browser session. The workflow is manually triggered so README video updates do not add another full regression run to every push.
 
