@@ -35,19 +35,19 @@ permissions:
 
 jobs:
   run-selected-suite:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm install
+        run: npm ci
       - name: Install selected browser
         if: inputs.suite != 'api' && inputs.suite != 'bdd'
-        run: npx playwright install --with-deps ${{ inputs.browser }}
+        run: npx playwright install ${{ inputs.browser }}
       - name: Validate configuration
         run: npm run validate:config
         env:
@@ -65,7 +65,7 @@ jobs:
             e2e) npm run test:e2e -- --project="${{ inputs.browser }}" ;;
             api) npm run test:api -- --project=chromium ;;
             bdd)
-              npx playwright install --with-deps chromium
+              npx playwright install chromium
               npm run test:bdd
               ;;
             full)
@@ -73,7 +73,7 @@ jobs:
               npm run test:sanity -- --project="${{ inputs.browser }}"
               npm run test:regression -- --project="${{ inputs.browser }}"
               npm run test:api -- --project=chromium
-              npx playwright install --with-deps chromium
+              npx playwright install chromium
               npm run test:bdd
               ;;
             *) echo "Unsupported suite"; exit 2 ;;
