@@ -99,7 +99,7 @@ jobs:
       - name: Install locked dependencies
         run: npm install
       - name: Install Chromium
-        run: npx playwright install chromium
+        run: npx playwright install --with-deps chromium
       - name: Run Cucumber BDD tests
         run: npm run test:bdd
       - name: Generate BDD animated report
