@@ -44,7 +44,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Install selected browser
         if: inputs.suite != 'api' && inputs.suite != 'bdd'
         run: npx playwright install ${{ inputs.browser }}
