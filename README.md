@@ -68,7 +68,21 @@ Only scenarios implemented in the current test suite are recorded; this sequence
 
 ## 🧭 Visual architecture
 
-![Automation architecture: GitHub Actions orchestrates Playwright UI, API contract, and Cucumber BDD suites; outputs include video, screenshots, traces, reports, and a dashboard.](docs/media/automation-architecture.svg)
+The architecture is also available as a standalone [SVG diagram](docs/media/automation-architecture.svg). GitHub renders the flow natively below:
+
+```mermaid
+flowchart TD
+  A[GitHub Actions: push, PR, manual, monthly] --> B[Quality gates: config, ESLint, Prettier]
+  B --> C[Playwright UI: Chromium, Firefox, WebKit]
+  B --> D[API contract tests]
+  B --> E[Cucumber BDD]
+  C --> F[Video, screenshots, traces]
+  D --> G[HTML, JSON, JUnit reports]
+  E --> G
+  F --> H[Evidence artifacts]
+  G --> I[Animated dashboard]
+  I --> H
+```
 
 ## ⚡ Run the project
 
