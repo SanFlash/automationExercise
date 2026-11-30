@@ -26,7 +26,7 @@ export default defineConfig({
     actionTimeout: frameworkConfig.actionTimeout,
     navigationTimeout: frameworkConfig.navigationTimeout,
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    video: 'on',
     trace: 'retain-on-failure',
   },
   projects: [
