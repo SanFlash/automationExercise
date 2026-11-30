@@ -23,7 +23,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
+      - run: npm install
       - run: npm run validate:config
       - run: npm run lint
       - name: Apply canonical formatting
@@ -46,7 +46,7 @@ jobs:
         with:
           node-version: 22
       - name: Install dependencies
-        run: npm ci
+        run: npm install
       - name: Install all Playwright browsers
         run: npx playwright install chromium firefox webkit
       - name: Validate configuration
