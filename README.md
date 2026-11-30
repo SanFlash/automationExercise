@@ -1,3 +1,21 @@
+<p align="center">
+  <img src="docs/media/automation-hero.svg" alt="Automation Exercise — Playwright automation engineering visual" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/SanFlash/automationExercise/actions/workflows/playwright-tests.yml"><img src="https://github.com/SanFlash/automationExercise/actions/workflows/playwright-tests.yml/badge.svg?branch=main" alt="Playwright CI" /></a>
+  <a href="https://github.com/SanFlash/automationExercise/actions/workflows/scheduled-regression.yml"><img src="https://img.shields.io/badge/Regression-monthly-7c3aed?logo=githubactions&logoColor=white" alt="Monthly regression" /></a>
+  <img src="https://img.shields.io/badge/Playwright-1.51.1-2EAD33?logo=playwright&logoColor=white" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Node.js-22-339933?logo=nodedotjs&logoColor=white" alt="Node.js 22" />
+  <img src="https://img.shields.io/badge/JavaScript-ESM-F7DF1E?logo=javascript&logoColor=black" alt="JavaScript ESM" />
+  <img src="https://img.shields.io/badge/BDD-Cucumber-23D96C?logo=cucumber&logoColor=white" alt="Cucumber" />
+</p>
+
+<p align="center"><strong>Browser automation • API contracts • BDD • Cross-browser regression • Video evidence • Animated reporting</strong></p>
+<p align="center"><a href="#-watch-the-automation">Watch automation</a> · <a href="#-visual-architecture">Architecture</a> · <a href="#-run-the-project">Quick start</a> · <a href="https://github.com/SanFlash/automationExercise/actions">Live CI runs</a></p>
+
+---
+
 # Automation Exercise — Complete Playwright Automation Engineering Guide
 
 > **Created and maintained by Satyendra Kumar Namdeo**  
@@ -11,13 +29,73 @@
 **Repository:** [SanFlash/automationExercise](https://github.com/SanFlash/automationExercise).
 
 
+## 🎬 Watch the automation
+
+This repository records a **video for every Playwright test** (`video: 'on'`). Videos, screenshots, traces, JSON/JUnit results, and HTML/animated reports are uploaded as GitHub Actions artifacts so reviewers can inspect browser behavior—not just a pass/fail result.
+
+### Where to watch
+
+1. Open [the latest Playwright CI runs](https://github.com/SanFlash/automationExercise/actions/workflows/playwright-tests.yml).
+2. Select a completed run on the latest commit.
+3. Open **Artifacts** and download `animated-playwright-report-<run-id>`.
+4. Open the report and inspect `test-results/` for per-test `.webm` recordings, screenshots, and traces.
+5. For the monthly three-browser run, open [Monthly cross-browser regression](https://github.com/SanFlash/automationExercise/actions/workflows/scheduled-regression.yml) and download the browser-specific evidence artifact.
+
+> **Video availability:** this README links to real workflow evidence rather than pretending a demo recording is already committed. GitHub Actions artifacts are generated when workflows run and retained for 30 days. The public README cannot embed a temporary artifact ZIP as an inline video player; download the artifact to watch the actual run recordings.
+
+### Automation showcase — recorded evidence
+
+| Evidence | What it demonstrates |
+|---|---|
+| Browser video (`.webm`) | Actual user journey, clicks, navigation, and visible UI state for each test |
+| Failure screenshot | Page state at the point a test failed |
+| Trace (`trace.zip`) | Action timeline, DOM snapshots, network details, and debugging context |
+| HTML report | Test status, duration, retries, errors, and attachments |
+| Animated dashboard | High-level run summary and interactive result exploration |
+| Cross-browser artifacts | Separate evidence from Chromium, Firefox, and WebKit runs |
+
+### Suggested demo sequence
+
+- **01 — Storefront:** open the practice store and verify the landing page.
+- **02 — Navigation and products:** browse categories, search products, and inspect product details.
+- **03 — Authentication:** exercise valid/invalid login and account lifecycle scenarios.
+- **04 — Cart and checkout journey:** add products and verify cart state and checkout-related behavior covered by the tests.
+- **05 — API contract:** validate documented API responses and negative cases.
+- **06 — BDD:** run human-readable Gherkin scenarios through Cucumber.
+- **07 — Evidence:** inspect the report, browser recording, screenshot, and trace.
+
+Only scenarios implemented in the current test suite are recorded; this sequence is a showcase outline, not a claim that every listed flow is fully covered.
+
+## 🧭 Visual architecture
+
+![Automation architecture: GitHub Actions orchestrates Playwright UI, API contract, and Cucumber BDD suites; outputs include video, screenshots, traces, reports, and a dashboard.](docs/media/automation-architecture.svg)
+
+## ⚡ Run the project
+
+Clone the repository, install dependencies and browsers, then run the smoke suite:
+
+    git clone https://github.com/SanFlash/automationExercise.git
+    cd automationExercise
+    npm install
+    npx playwright install
+    npm run validate:config
+    npm run test:smoke
+
+### Run with browser video locally
+
+    npx playwright test tests/e2e --project=chromium
+    npm run report
+
+Recordings are stored under `test-results/` by Playwright. Do not commit generated videos or real user data to the repository; use workflow artifact retention and share only sanitized recordings.
+
+---
 ## Animated execution dashboard and CI report links
 
 The GitHub Actions workflow runs the configured UI regression suite, API contract tests, and Cucumber BDD suite. It generates an interactive, GSAP-animated HTML dashboard with test counts, pass rate, duration, retry indicators, searchable test results, source paths, and failure messages. The report includes creator attribution for **Satyendra Kumar Namdeo**.
 
 - **After each run:** open the workflow run and download the `animated-playwright-report` artifact. The workflow summary contains a clickable link to the run and report artifact location.
 - **Automatic CI:** the primary workflow runs on every branch push, pull request, and manual dispatch. It validates configuration, linting/formatting, Chromium UI regression, API contracts, and Cucumber BDD, then uploads the animated dashboard and available evidence even when a test suite fails.
-- **Hourly regression:** the scheduled workflow runs every hour at minute 0 (UTC), with Chromium, Firefox, and WebKit UI regression plus API and BDD jobs. Open the run summary and download its evidence artifacts. GitHub scheduled jobs can occasionally start late during platform load.
+- **Monthly regression:** the scheduled workflow runs on the **1st day of every month at 08:00 IST (02:30 UTC)**. It executes Chromium, Firefox, and WebKit UI regression, API contract checks, and Cucumber BDD, then uploads evidence artifacts. Manual dispatch remains available.
 - **Local generation:** after running Playwright, execute `npm run report:dashboard`; the dashboard is written to `reports/dashboard/index.html`. Open that HTML file in a browser. GSAP animation is loaded from a CDN, so animation requires network access; the report data and dashboard remain useful without GSAP.
 - **Evidence:** screenshots, videos, traces, Playwright HTML reports, JSON/JUnit results are attached to the workflow artifact when generated. Evidence files may contain test data; do not use real credentials or sensitive production data.
 
