@@ -29,42 +29,51 @@
 **Repository:** [SanFlash/automationExercise](https://github.com/SanFlash/automationExercise).
 
 
-## 🎬 Watch the automation
+## 🎬 Watch the real browser automation
 
-This repository records a **video for every Playwright test** (`video: 'on'`). Videos, screenshots, traces, JSON/JUnit results, and HTML/animated reports are uploaded as GitHub Actions artifacts so reviewers can inspect browser behavior—not just a pass/fail result.
+This project includes a dedicated, reproducible showcase journey. It opens the live Automation Exercise store, browses the product catalogue, adds a product to the cart, verifies the cart contents, removes the product, and verifies the empty cart. It deliberately does **not** submit an order or payment.
 
-### Where to watch
+### ▶️ Project automation video
 
-1. Open [the latest Playwright CI runs](https://github.com/SanFlash/automationExercise/actions/workflows/playwright-tests.yml).
-2. Select a completed run on the latest commit.
-3. Open **Artifacts** and download `animated-playwright-report-<run-id>`.
-4. Open the report and inspect `test-results/` for per-test `.webm` recordings, screenshots, and traces.
-5. For the monthly three-browser run, open [Monthly cross-browser regression](https://github.com/SanFlash/automationExercise/actions/workflows/scheduled-regression.yml) and download the browser-specific evidence artifact.
+<!-- The publish workflow creates this file from an actual Playwright browser recording. -->
+<video controls="controls" width="100%" poster="docs/media/automation-hero.svg">
+  <source src="https://raw.githubusercontent.com/SanFlash/automationExercise/main/docs/media/automation-demo.webm" type="video/webm" />
+  Your browser does not support embedded video. <a href="https://github.com/SanFlash/automationExercise/blob/main/docs/media/automation-demo.webm">Open the automation recording</a>.
+</video>
 
-> **Video availability:** this README links to real workflow evidence rather than pretending a demo recording is already committed. GitHub Actions artifacts are generated when workflows run and retained for 30 days. The public README cannot embed a temporary artifact ZIP as an inline video player; download the artifact to watch the actual run recordings.
+> **First-time setup:** the video is generated from a real browser session, not a mock animation. Run the [Publish README automation video workflow](https://github.com/SanFlash/automationExercise/actions/workflows/publish-readme-video.yml) once using **Run workflow**. It records the showcase test in Chromium and publishes the resulting `docs/media/automation-demo.webm` file to the repository. After that run succeeds, refresh this README to watch the embedded recording. Each subsequent manual run refreshes the video with a new recording.
 
-### Automation showcase — recorded evidence
+### What the walkthrough explains
 
-| Evidence | What it demonstrates |
-|---|---|
-| Browser video (`.webm`) | Actual user journey, clicks, navigation, and visible UI state for each test |
-| Failure screenshot | Page state at the point a test failed |
-| Trace (`trace.zip`) | Action timeline, DOM snapshots, network details, and debugging context |
-| HTML report | Test status, duration, retries, errors, and attachments |
-| Animated dashboard | High-level run summary and interactive result exploration |
-| Cross-browser artifacts | Separate evidence from Chromium, Firefox, and WebKit runs |
+| Chapter | Browser activity | What the viewer should notice |
+|---|---|---|
+| 01 · Storefront | Opens the Automation Exercise product catalogue | Browser navigation and page readiness assertions |
+| 02 · Product discovery | Locates the first visible product and reads its name | Stable locator strategy and product identification |
+| 03 · Add to cart | Clicks the add-to-cart control | Real UI interaction and confirmation modal assertion |
+| 04 · Cart verification | Opens the cart and finds the selected product | Cross-page state verification |
+| 05 · Cart cleanup | Removes the product | State mutation and empty-cart assertion |
+| 06 · Evidence | Saves the browser recording and test result | Reproducible evidence attached to the GitHub Actions run |
 
-### Suggested demo sequence
+### How to generate or refresh the video
 
-- **01 — Storefront:** open the practice store and verify the landing page.
-- **02 — Navigation and products:** browse categories, search products, and inspect product details.
-- **03 — Authentication:** exercise valid/invalid login and account lifecycle scenarios.
-- **04 — Cart and checkout journey:** add products and verify cart state and checkout-related behavior covered by the tests.
-- **05 — API contract:** validate documented API responses and negative cases.
-- **06 — BDD:** run human-readable Gherkin scenarios through Cucumber.
-- **07 — Evidence:** inspect the report, browser recording, screenshot, and trace.
+1. Open [Actions → Publish README automation video](https://github.com/SanFlash/automationExercise/actions/workflows/publish-readme-video.yml).
+2. Select **Run workflow** on the `main` branch.
+3. Wait for the showcase job to finish.
+4. The workflow uploads a downloadable `README-automation-demo-video` artifact and commits the actual Playwright recording to `docs/media/automation-demo.webm`.
+5. Return to this README and refresh the page. The video player above loads the latest committed recording.
 
-Only scenarios implemented in the current test suite are recorded; this sequence is a showcase outline, not a claim that every listed flow is fully covered.
+The recording is produced by [`tests/showcase/automation-showcase.spec.js`](tests/showcase/automation-showcase.spec.js), using the same Playwright fixtures and page objects as the main test suite. Playwright's `video: 'on'` setting records the browser session. The workflow is manually triggered so README video updates do not add another full regression run to every push.
+
+### More execution evidence
+
+- [Latest Playwright CI runs](https://github.com/SanFlash/automationExercise/actions/workflows/playwright-tests.yml) — test outcomes and report artifacts.
+- [Monthly cross-browser regression](https://github.com/SanFlash/automationExercise/actions/workflows/scheduled-regression.yml) — Chromium, Firefox, and WebKit evidence.
+- [Animated HTML report generator](scripts/generate-animated-report.js) — creates the interactive dashboard from available test results.
+- [Playwright configuration](playwright.config.js) — screenshots, video recording, trace settings, browsers, and reporters.
+
+**Evidence honesty:** the embedded walkthrough represents the dedicated showcase test, not every scenario in the suite. The broader regression, API, and BDD suites have their own results and artifacts. Videos are generated when workflows run; they are not fabricated screenshots or pre-rendered animations.
+
+---
 
 ## 🧭 Visual architecture
 
