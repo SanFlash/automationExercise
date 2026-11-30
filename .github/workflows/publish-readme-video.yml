@@ -1,0 +1,63 @@
+name: Publish README automation video
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-readme-automation-video
+  cancel-in-progress: false
+
+jobs:
+  record-and-publish:
+    name: Record a real browser automation walkthrough
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install project dependencies
+        run: npm install
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Record the showcase journey
+        run: npx playwright test tests/showcase/automation-showcase.spec.js --project=chromium --workers=1
+      - name: Find and stage the real Playwright recording
+        if: success()
+        shell: bash
+        run: |
+          VIDEO_FILE="$(find test-results -type f -name 'video.webm' -print -quit)"
+          if [ -z "$VIDEO_FILE" ]; then
+            echo "No Playwright video was produced."
+            exit 1
+          fi
+          mkdir -p docs/media
+          cp "$VIDEO_FILE" docs/media/automation-demo.webm
+          test -s docs/media/automation-demo.webm
+          ls -lh docs/media/automation-demo.webm
+      - name: Upload recording as a run artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: README-automation-demo-video
+          path: docs/media/automation-demo.webm
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publish video into the repository
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/media/automation-demo.webm
+          if git diff --cached --quiet; then
+            echo "The published demo video is unchanged."
+            exit 0
+          fi
+          git commit -m "Publish latest README automation demo video"
+          git push origin HEAD:main
